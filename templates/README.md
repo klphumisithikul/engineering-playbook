@@ -1,32 +1,15 @@
-<!-- Copy to plan testing for a feature, release, or migration. -->
+# Templates
 
-# Test Plan: [Feature/Release Name]
+Copyable starting points for new artifacts. Unlike [`code-starter/`](../code-starter) (actual config files meant to be copied verbatim into a new repo), these are **fill-in-the-blank documents** — copy the file, replace the bracketed placeholders, delete this note.
 
-## Scope
-[What is being tested? What's explicitly out of scope?]
+| Template | Use when |
+|---|---|
+| [readme-template.md](./readme-template.md) | Starting a new project/repo and need a README |
+| [architecture-template.md](./architecture-template.md) | Documenting a system/service's architecture |
+| [onboarding-template.md](./onboarding-template.md) | Writing a new-hire or new-contributor onboarding guide |
+| [api-design-template.md](./api-design-template.md) | Designing a new API (REST/RPC/GraphQL) before building it |
+| [testing-template.md](./testing-template.md) | Writing a test plan for a feature or release |
+| [ci-cd-template.md](./ci-cd-template.md) | Pointer to the runnable CI/CD starters elsewhere in this repo |
+| [project-setup-template.md](./project-setup-template.md) | Standard folder structure for a new codebase |
 
-## Test Levels
-| Level | Covers | Owner | Tooling |
-|---|---|---|---|
-| Unit | Individual functions/components | Developer | [pytest/jest/go test/...] |
-| Integration | Interactions between components/services | Developer/QA | [...] |
-| End-to-end | Full user flows | QA | [Playwright/Cypress/...] |
-| Non-functional | Performance, accessibility, security | [Owner] | [k6, axe-core, Trivy/gitleaks] |
-
-See [standards/coding-standards.md](../standards/coding-standards.md) and [standards/engineering-standards.md](../standards/engineering-standards.md) for the baseline targets these should meet.
-
-## Test Cases
-| ID | Scenario | Steps | Expected Result | Status |
-|---|---|---|---|---|
-| TC-1 | [Happy path] | [steps] | [expected] | [ ] |
-| TC-2 | [Edge case] | [steps] | [expected] | [ ] |
-| TC-3 | [Failure/error case] | [steps] | [expected] | [ ] |
-
-## Exit Criteria
-- [ ] All test cases above pass.
-- [ ] No open critical/high defects.
-- [ ] Coverage meets the target in [standards/coding-standards.md](../standards/coding-standards.md).
-- [ ] CI (`.github/workflows/ci.yml`) is green.
-
-## Rollback Plan
-[What happens if this fails in production? See workflows/incident-response-workflow.md.]
+For process/governance docs (not fill-in-the-blank), see [governance/](../governance) and [standards/](../standards) instead.
