@@ -35,4 +35,3 @@ Before submitting this PR, please ensure:
 1. Run `pytest churn_model_tests.py`.  
 2. Use Postman to make a POST request to `/predict` and validate responses.
 -->
-

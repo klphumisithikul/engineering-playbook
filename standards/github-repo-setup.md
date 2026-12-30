@@ -73,6 +73,55 @@ See [governance/security-practices.md § GitHub Actions Hardening](../governance
 ## 8. Set Organization-Level Governance (if applicable)
 If this repo lives inside a GitHub Organization/Enterprise rather than a personal account, see [governance/governance-model.md § GitHub Organization & Enterprise Governance](../governance/governance-model.md#github-organization--enterprise-governance) for owners, teams, SSO, and 2FA requirements — these are set once per organization, not per repository, but they determine how safely *every* repository in the org can operate.
 
+## Appendix: Full Settings Walkthrough (Visual Order)
+
+Steps 1–8 above are organized by *task*. This appendix instead walks the **Settings sidebar top-to-bottom as it renders on github.com**, so you can sanity-check a repo tab-by-tab (e.g. during an audit) without re-deriving which task each tab belongs to. GitHub reshuffles this layout occasionally — verify against your own repo if a tab has moved.
+
+### Part 1: Settings page, section by section
+
+**General** (top-level, no group header)
+- **Repository name / default branch / template repository toggle** — rename carries redirects, but update any hardcoded clone URLs in CI or docs after renaming; default branch is `main` per [naming-conventions](../naming-conventions/files-and-folders.md) convention.
+- **Features**: Issues, Discussions on if you want them; Wikis off (keep docs in-repo, see step 1 above); Projects/Sponsorships as needed.
+- **Pull Requests**: see step 5's "complementary settings" above (squash-only merge, auto-delete head branches, auto-merge, suggest updating branches).
+- **Danger Zone** (bottom): visibility change, transfer, archive, delete — all irreversible or high-blast-radius; require explicit sign-off from a maintainer (see [governance/governance-model.md](../governance/governance-model.md)) before touching anything here.
+
+**Access**
+- **Collaborators and teams** — see step 4 above ("Favor Branching Over Forking") for the full teams-not-individuals walkthrough.
+
+**Code and automation**
+- **Branches** and **Tags → Rules → Rulesets** — see step 5 above. One addition not covered there: **tag protection rules** (`Settings → Tags → Rules`, or a tag-scoped ruleset) — protect version tags (`v*`) from deletion or being moved to a different commit after a release ships, the same way branch rules protect `main`.
+- **Actions → General** — see step 7 above ("Harden GitHub Actions").
+- **Actions → Runners** — leave empty (use GitHub-hosted runners) unless you have a specific need (e.g. GPU hardware, on-prem network access). If you do add self-hosted runners, never attach them to a public repository (see [governance/security-practices.md § GitHub Actions Hardening](../governance/security-practices.md#github-actions-hardening)) and scope them to a single repo rather than org-wide where the workload allows it, to limit blast radius if a runner is compromised.
+- **Webhooks** — only add what's actually consumed downstream (e.g. a Slack/CI integration); for each one, require HTTPS, set a secret so the receiver can verify the payload signature, and subscribe only to the events actually used (full detail: [standards/github-standards.md § GitHub Apps & Integrations](./github-standards.md#github-apps--integrations)).
+- **Environments** — if you deploy from Actions, define `staging`/`production` environments (naming per [naming-conventions/infrastructure-resources.md § Environments](../naming-conventions/infrastructure-resources.md#environments)) and attach **required reviewers** and a **wait timer** to `production` so a deploy job pauses for human approval instead of running unattended the moment CI goes green; scope environment secrets (cloud credentials) to the environment that needs them rather than the whole repo.
+- **Codespaces** — leave default unless the team standardizes on Codespaces for dev environments; if you do, commit a `.devcontainer/` config so everyone gets the same environment rather than relying on individually-configured machine images.
+- **Pages** — only relevant if this repo publishes a GitHub Pages site; if enabled, keep the source restricted to a dedicated branch/folder (e.g. `gh-pages` or `/docs`) so a Pages deploy can't accidentally publish from an arbitrary branch.
+
+**Security**
+- **Code security and analysis** — the single most important tab in this list; see Part 2 below for the full visual-order breakdown.
+
+**Integrations**
+- **GitHub Apps** — prefer installing a GitHub App over an OAuth App or personal-access-token-based integration where the provider supports it: Apps authenticate as themselves with fine-grained, repo-scoped permissions rather than inheriting a human's full account access (see [standards/github-standards.md § GitHub Apps & Integrations](./github-standards.md#github-apps--integrations)). Review the installed list periodically and uninstall anything unused.
+- **Deploy keys** — prefer a GitHub App or Actions' built-in `GITHUB_TOKEN`/OIDC over a deploy key where possible; if a deploy key is genuinely needed (e.g. a third-party CI system pulling this one repo), add it **read-only** unless write access is specifically required, and treat it as a credential to rotate, not a set-and-forget config.
+
+### Part 2: Security tab, visual order (`Settings → Code security and analysis`)
+
+This page is where step 3 above ("Secure the Repository") is actually configured. In the order the page renders:
+
+1. **Private vulnerability reporting** — enable so a researcher can file a report privately instead of a public issue; this is what makes [SECURITY.md](../SECURITY.md)'s disclosure process actually usable.
+2. **Security advisories** — not a toggle; this is where advisories you've published or drafted live. Draft one as soon as a reported vulnerability is confirmed, even before a fix ships, to track it (GitHub can keep it unpublished until you're ready to disclose).
+3. **Dependency graph** — enable first, before the items below: it's the data source Dependabot alerts and the `dependency-review.yml` workflow both depend on. Without it, those features silently have nothing to scan.
+4. **Dependabot alerts** — enable; flags known-vulnerable dependencies against the dependency graph above. See [.github/dependabot.yml](../.github/dependabot.yml).
+5. **Dependabot security updates** — enable; auto-opens a PR bumping specifically to the patched version once an alert fires, rather than waiting for a routine version-update PR. Full triage lifecycle: [governance/security-practices.md § Resolving Dependabot Alerts](../governance/security-practices.md#resolving-dependabot-alerts).
+6. **Grouped security updates** — enable once the repo has enough dependencies that individual security-update PRs become noisy; groups multiple patches into one PR to cut down review load.
+7. **Code scanning** — click "Set up" → **Default** for a quick CodeQL start (GitHub picks the config for your detected languages), or **Advanced** if you need a custom query suite or non-default build steps; either way this is static analysis catching vulnerabilities/bugs before merge, not just at release. Enable **Copilot Autofix** (surfaces alongside Default/Advanced setup) if available on your plan — it suggests a fix directly on the alert.
+8. **Secret scanning** — enable; detects committed secrets (API keys, tokens) against GitHub's known provider patterns.
+9. **Push protection** — enable immediately after secret scanning (it depends on it being on); blocks a push *before* a secret lands in history, rather than only alerting after the fact — meaningfully higher bar than alerting, since a secret already in history must be treated as compromised and rotated even after removal.
+10. **Validity checks** — enable if available; pings the relevant provider to confirm whether a detected secret is still active, so you can triage a live credential ahead of a long-expired test token.
+11. **Non-provider patterns** (GitHub Advanced Security) — enable if your plan includes it and the repo handles custom/internal secret formats (e.g. an internal API token format) that GitHub's built-in provider patterns wouldn't catch.
+
+All of this can also be set once at the **organization** level (`Settings → Code security` for the org) so new repos inherit these defaults instead of starting unconfigured — see [governance/governance-model.md § GitHub Organization & Enterprise Governance](../governance/governance-model.md#github-organization--enterprise-governance).
+
 ## Hands-On Practice
 - GitHub's own [Introduction to Repository Management](https://github.com/skills/introduction-to-repository-management/) Skills exercise.
 - GitHub's official video walkthroughs: [*How to create your first GitHub repository: A beginner's guide*](https://www.youtube.com/watch?v=-RZ03WHqkaY) and [*Repository Rules: Code Compliance at Scale*](https://www.youtube.com/watch?v=BYajh38HhCs) (the ruleset enforcement model summarized in step 5).
