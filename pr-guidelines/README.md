@@ -28,6 +28,7 @@ This is the **policy** layer — what must be true for a PR to be mergeable, and
 - Security: any new input handling, secrets, or dependencies? (See [governance/security-practices.md](../governance/security-practices.md).)
 - Documentation: does this change require a doc update? (See [standards/documentation-standards.md](../standards/documentation-standards.md).)
 - Naming: does new code/files/branches follow [naming-conventions/](../naming-conventions)?
+- AI-assisted changes: check that material AI involvement is disclosed and the human author can explain the change and its verification. See [AI governance](../governance/ai-governance.md#ai-assisted-software-development).
 - Comments follow the [Conventional Comments](#review-comment-format-conventional-comments) format below, so the author knows what's blocking vs. optional at a glance.
 
 ## Industry-Recognized Standards

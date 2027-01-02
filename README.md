@@ -20,11 +20,8 @@ The engineering standards below are intentionally stack-agnostic — adapt the s
 - [Branching Strategy](#branching-strategy)
 - [Pull Request Workflow](#pull-request-workflow)
 - [Engineering Standards](#engineering-standards)
-  - [Performance](#performance)
-  - [Security](#security)
-  - [Accessibility](#accessibility)
-  - [Maintainability](#maintainability)
-  - [CI/CD & Observability](#cicd--observability)
+- [AI-Assisted Engineering & AI Governance](#ai-assisted-engineering--ai-governance)
+- [Platform Engineering, DevEx & FinOps](#platform-engineering-devex--finops)
 - [GitHub Standards](#github-standards)
 - [GitLab CI/CD Standards](#gitlab-cicd-standards)
 - [Argo CD (GitOps) Standards](#argo-cd-gitops-standards)
@@ -113,13 +110,15 @@ If you're adopting this repo as a template/playbook for a new project, don't rea
 8. [.github/CONTRIBUTING.md](./.github/CONTRIBUTING.md) — the concrete day-to-day commands.
 9. [pr-guidelines/README.md](./pr-guidelines/README.md) — PR size/review policy and the Conventional Comments format.
 10. [governance/security-practices.md](./governance/security-practices.md) + [SECURITY.md](./SECURITY.md) — security program and vulnerability reporting.
-11. [code-starter/](./code-starter) (`README.md` → `.env.example` → `.pre-commit-config.yaml` → `scripts/setup.sh`/`.ps1`) — copy into the new repo.
-12. [naming-conventions/](./naming-conventions) (the rest) and whichever [standards/](./standards) files match your actual stack (`coding-standards.md`, `commit-message-guidelines.md`, `ci-cd-standards.md`, `docker-standards.md`, `gitops-standards.md`, `github-standards.md`).
-13. [templates/](./templates), starting with `project-setup-template.md` (folder structure), then `readme-template.md` for the new repo's own README.
+11. [governance/ai-governance.md](./governance/ai-governance.md) — set controls before using coding assistants or shipping AI-powered features.
+12. [standards/platform-engineering-standards.md](./standards/platform-engineering-standards.md) — choose a supported delivery path and decide how to measure developer experience and cloud cost.
+13. [code-starter/](./code-starter) (`README.md` → `.env.example` → `.pre-commit-config.yaml` → `scripts/setup.sh`/`.ps1`) — copy into the new repo.
+14. [naming-conventions/](./naming-conventions) (the rest) and whichever [standards/](./standards) files match your actual stack (`coding-standards.md`, `commit-message-guidelines.md`, `ci-cd-standards.md`, `docker-standards.md`, `gitops-standards.md`, `github-standards.md`).
+15. [templates/](./templates), starting with `project-setup-template.md` (folder structure), then `readme-template.md` for the new repo's own README.
 
 **Tier 3 — reference only when the moment actually arises:**
 - [workflows/](./workflows) (`code-review-workflow.md`, `release-workflow.md`, `incident-response-workflow.md`) — pull up when you're actually reviewing a PR, cutting a release, or firefighting.
-- [templates/architecture-template.md](./templates/architecture-template.md), `api-design-template.md`, `testing-template.md`, `onboarding-template.md` — only when that specific artifact needs writing.
+- [templates/architecture-template.md](./templates/architecture-template.md), `api-design-template.md`, [`testing-template.md`](./templates/testing-template.md), `onboarding-template.md` — only when that specific artifact needs writing.
 - [governance/architecture-decision-records/](./governance/architecture-decision-records) — when you make your first hard-to-reverse decision.
 - `CHANGELOG.md`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `CODE_OF_CONDUCT.md` — skim once, revisit at release time.
 
@@ -197,7 +196,7 @@ Before opening a PR, verify that the following steps are complete:
 
 When opening a Pull Request, follow these steps:
 
-1. Use the Pull Request Template located at `.github/PULL_REQUEST_TEMPLATE.md`.
+1. Use the [pull request template](./.github/pull_request_template.md).
    - Fill out all sections of the template (e.g., Description, Related Issues, Test Instructions).
    - **Delete the "Usage Instructions" section** of the PR template before submitting.
 2. Assign at least **2 reviewers** to the PR.
@@ -220,7 +219,19 @@ Full detail lives in [standards/engineering-standards.md](./standards/engineerin
 - **Security**: OWASP Top 10 baseline, SAST/DAST + dependency scanning blocking on critical findings, SBOMs/signed artifacts — see [governance/security-practices.md](./governance/security-practices.md).
 - **Accessibility**: WCAG 2.2 AA (semantic HTML, keyboard operability, contrast, focus states, 24×24px tap targets).
 - **Maintainability**: typed languages where practical, enforced lint/format, low cyclomatic complexity.
-- **CI/CD & Observability**: optimize for [DORA metrics](https://dora.dev/) (deploy frequency, lead time, MTTR); tracing/metrics/error monitoring.
+- **CI/CD & Observability**: use progressive delivery, consistent telemetry, and SLOs with error budgets.
+
+---
+
+## AI-Assisted Engineering & AI Governance
+
+Use [AI governance](./governance/ai-governance.md) for human accountability, data and agent safeguards, and the risk, evaluation, and monitoring controls for AI-powered systems.
+
+---
+
+## Platform Engineering, DevEx & FinOps
+
+Use [platform engineering standards](./standards/platform-engineering-standards.md) to build self-service delivery paths, measure team-level engineering effectiveness, and govern cloud cost.
 
 ---
 

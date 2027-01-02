@@ -11,13 +11,16 @@ process that moves entries from `[Unreleased]` into a tagged version.
 ## [Unreleased]
 
 ### Added
-- Nothing yet.
+- AI-assisted engineering and AI system governance, including risk-based approval and evaluation.
+- Platform engineering, developer experience metrics, and FinOps standards.
+- A fill-in-the-blank testing strategy template.
 
 ### Changed
-- Nothing yet.
+- Expanded security practices with software supply chain integrity and artifact provenance controls.
+- Expanded observability guidance with OpenTelemetry conventions, SLOs, and error budgets; indexed the new guidance.
 
 ### Fixed
-- Nothing yet.
+- Restored testing-template references and corrected the README's PR template path and table of contents links.
 
 <!--
 When cutting a release, replace the heading below with the new version and
