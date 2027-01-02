@@ -18,6 +18,7 @@ The authoritative detail behind the summary in [README.md § Engineering Standar
 - Track technical debt explicitly (tag issues `tech-debt`) rather than letting it accumulate silently — see [governance/risk-management.md](../governance/risk-management.md).
 
 ## CI/CD & Observability
-- Optimize for [DORA metrics](https://dora.dev/): frequent deploys, short lead time, and fast MTTR via canary/blue-green releases, feature flags, and fast feedback loops.
-- Instrument with tracing, metrics, and error monitoring (e.g., OpenTelemetry, Sentry, Datadog) — observability is what turns "deployment" into "deployment you can trust," per the Maintenance phase in [governance/SDLC.md](../governance/SDLC.md).
+- Reduce release risk with canary or blue-green releases, feature flags, and fast feedback loops. See [platform engineering standards](./platform-engineering-standards.md) for DORA and DevEx metrics, self-service delivery paths, and cloud cost governance.
+- Instrument traces, metrics, and logs with [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/) so services use consistent names and attributes.
+- Define service-level objectives (SLOs) for user-facing indicators over a stated window. Set an error budget (the amount of failure the SLO allows), alert on fast budget burn, and agree when to pause risky releases and prioritize reliability work.
 - See [standards/ci-cd-standards.md](./ci-cd-standards.md) for pipeline mechanics and [standards/gitops-standards.md](./gitops-standards.md) for deployment mechanics.

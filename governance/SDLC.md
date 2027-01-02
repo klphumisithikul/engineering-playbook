@@ -31,6 +31,8 @@ risk-mgmt     architecture-  naming-conv.   workflows/    ci-cd-std.    risk-mgm
 model, ADRs   template       code-starter   ci.yml        gitops-std.   SECURITY.md
 ```
 
+Use [AI governance](./ai-governance.md) when AI assists engineering work or when an AI-powered system moves through these phases.
+
 ## Methodology Overlay
 
 This repo doesn't mandate Agile vs. Waterfall vs. DevOps — pick what fits your team, and layer it on top of these phases:

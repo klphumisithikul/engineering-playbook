@@ -31,6 +31,8 @@ Mapped to the SDLC phases in [SDLC.md](./SDLC.md):
 4. **Testing → Deployment**: Required status checks pass (lint, test, build, security scan — see [standards/ci-cd-standards.md](../standards/ci-cd-standards.md)); ≥2 reviewer approvals per [.github/CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 5. **Deployment → Maintenance**: Deployment observed (metrics/logs per [standards/engineering-standards.md](../standards/engineering-standards.md)); rollback plan exists.
 
+For AI-assisted changes and AI-powered systems, apply the accountability and risk-based approval guidance in [AI governance](./ai-governance.md).
+
 ## Exceptions
 
 Standards exist to reduce decision fatigue, not to be dogma. If a standard genuinely doesn't fit a situation:
